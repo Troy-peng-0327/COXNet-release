@@ -139,10 +139,15 @@ Update the `data_root` paths in the corresponding config files under `configs/_b
 
 ## Training
 
+The standard RGBTDronePerson configuration uses GeoShape for label
+assignment. It scores the anchor and decoded prediction against each ground-truth
+box and uses the higher similarity. To run the earlier SimDW variant, add
+`--cfg-options model.train_cfg.assigner.iou_mode=simdw` to the training command.
+
 **Single GPU**
 
 ```bash
-python tools/train.py configs/coxnet/coxnet_r50_fpn_1x_rgbtdroneperson.py
+python tools/train.py --config configs/coxnet/coxnet_r50_fpn_1x_rgbtdroneperson.py
 ```
 
 **Multi-GPU (e.g., 4 GPUs)**
@@ -165,10 +170,15 @@ configs/coxnet/
 
 ## Evaluation
 
+The GeoShape RGBTDronePerson rerun reached **46.55% mAP50 (all)** and
+**47.89% mAP50 (tiny)** at epoch 9. The checkpoint and the corresponding
+12-epoch training log are available in the
+[GeoShape release](https://github.com/Troy-peng-0327/COXNet-release/releases/tag/geoshape-rgbtdroneperson).
+
 ```bash
 python tools/test.py \
-    configs/coxnet/coxnet_r50_fpn_1x_rgbtdroneperson.py \
-    /path/to/checkpoint.pth \
+    --config configs/coxnet/coxnet_r50_fpn_1x_rgbtdroneperson.py \
+    --checkpoint coxnet-r50-rgbtdroneperson-geoshape-epoch9.pth \
     --eval bbox
 ```
 

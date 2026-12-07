@@ -5,7 +5,6 @@ import os
 import os.path as osp
 import time
 import warnings
-os.environ['CUDA_VISIBLE_DEVICES'] = '5'
 import mmcv
 import torch
 # torch.backends.cuda.matmul.allow_tf32 = False
