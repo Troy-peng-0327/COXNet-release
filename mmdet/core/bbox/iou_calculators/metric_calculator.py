@@ -2,6 +2,7 @@ import math
 import torch
 
 from .builder import IOU_CALCULATORS
+from .iou2d_calculator import bbox_overlaps as iou_overlaps
 
 
 @IOU_CALCULATORS.register_module()
@@ -41,10 +42,33 @@ class BboxDistanceMetric(object):
         return repr_str
 
 
+def geoshape_similarity(bboxes1, bboxes2, is_aligned=False, eps=1e-6):
+    """Compute COXNet GeoShape similarity (paper equations 9 and 10)."""
+    center1 = (bboxes1[..., :2] + bboxes1[..., 2:]) * 0.5
+    center2 = (bboxes2[..., :2] + bboxes2[..., 2:]) * 0.5
+    size1 = (bboxes1[..., 2:] - bboxes1[..., :2]).clamp_min(eps)
+    size2 = (bboxes2[..., 2:] - bboxes2[..., :2]).clamp_min(eps)
+    log_size1, log_size2 = size1.log(), size2.log()
+    log_ratio1 = log_size1[..., 0] - log_size1[..., 1]
+    log_ratio2 = log_size2[..., 0] - log_size2[..., 1]
+    if not is_aligned:
+        center1, center2 = center1[..., :, None, :], center2[..., None, :, :]
+        size1, size2 = size1[..., :, None, :], size2[..., None, :, :]
+        log_ratio1 = log_ratio1[..., :, None]
+        log_ratio2 = log_ratio2[..., None, :]
+    center_offset = (center1 - center2) / (size1 + size2)
+    center_distance = center_offset.norm(dim=-1)
+    ratio_distance = (log_ratio1 - log_ratio2).abs()
+    iou = iou_overlaps(bboxes1, bboxes2, mode='iou',
+                       is_aligned=is_aligned, eps=eps)
+    return torch.exp(-(center_distance + 2.0 * ratio_distance + (1.0 - iou)))
+
+
 def bbox_overlaps(bboxes1, bboxes2, mode='siwd', is_aligned=False, eps=1e-6, constant=12.8 , weight=2, img_shape=(512, 640), scales=[1, 2, 4], scale_weights=[1, 0.5, 0.25]):
     assert mode in ['iou', 'iof', 'giou', 'normalized_giou', 'ciou', 'diou', 'nwd', 'siwd', 'simd', 'simd_giou', 'harmonic_giou_simd',
                     'dotd','box1_box2','focaliou2', 'focaliou3', 'amswd', 'amswdv2', 'wdgiou', 'wgiou', 'simdw',
-                    'swdv2', 'center_distance', 'center_distance2', 'kl', 'gwd', 'bcd', 'gjsd'], f'Unsupported mode {mode}'
+                    'swdv2', 'center_distance', 'center_distance2', 'kl', 'gwd', 'bcd', 'gjsd',
+                    'geoshape'], f'Unsupported mode {mode}'
     # Either the boxes are empty or the length of boxes's last dimenstion is 4
     assert (bboxes1.size(-1) == 4 or bboxes1.size(0) == 0)
     assert (bboxes2.size(-1) == 4 or bboxes2.size(0) == 0)
@@ -52,6 +76,8 @@ def bbox_overlaps(bboxes1, bboxes2, mode='siwd', is_aligned=False, eps=1e-6, con
     # Batch dim must be the same
     # Batch dim: (B1, B2, ... Bn)
     assert bboxes1.shape[:-2] == bboxes2.shape[:-2]
+    if mode == 'geoshape':
+        return geoshape_similarity(bboxes1, bboxes2, is_aligned, eps)
     batch_shape = bboxes1.shape[:-2]
 
     rows = bboxes1.size(-2)

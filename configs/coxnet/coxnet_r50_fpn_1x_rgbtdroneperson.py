@@ -69,7 +69,7 @@ model = dict(
                       alpha=0.8,
                       quality='x',
                       iou_calculator=dict(type='BboxDistanceMetric'),
-                      iou_mode='simdw',
+                      iou_mode='geoshape',
                       overlap_mode='hybrid',
                       ),
         allowed_border=-1,
