@@ -1,8 +1,9 @@
 # COXNet: Cross-Layer Fusion With Adaptive Alignment and Scale Integration for RGBT Tiny Object Detection
 
-**IEEE Transactions on Circuits and Systems for Video Technology**, Vol. 36, No. 1, January 2026
+**IEEE Transactions on Circuits and Systems for Video Technology**, Vol. 36, No. 1, pp. 596–608, January 2026
 
 [![paper](https://img.shields.io/badge/IEEE%20TCSVT-2026-blue)](https://doi.org/10.1109/TCSVT.2025.3595147)
+[![arXiv](https://img.shields.io/badge/arXiv-2508.09533-b31b1b)](https://arxiv.org/pdf/2508.09533)
 
 **Authors:** Peiran Peng, Tingfa Xu, Liqiang Song, Mengqi Zhu, Yuqiang Fang, Jianan Li
 
@@ -10,7 +11,15 @@
 
 ## Introduction
 
-COXNet is an RGBT tiny object detection framework that jointly addresses cross-modal fusion, misalignment, and scale variation in drone-based multi-spectral imagery. The core innovations are: **(1) CLFM** (Cross-Layer Fusion Module), which leverages wavelet decomposition to align and fuse complementary RGB and thermal features across pyramid levels; **(2) DASR** (Dynamic Adaptive Scale Refinement), which recalibrates spatial correspondences and integrates multi-scale contextual cues for robust tiny object localization; and **(3) a GeoShape-based label assignment strategy** that better fits the irregular geometry of tiny aerial targets, improving recall under severe scale imbalance.
+COXNet is an RGBT tiny object detection framework that jointly addresses cross-modal fusion, misalignment, and scale variation in drone-based multi-spectral imagery. The core innovations are: **(1) CLFM** (Cross-Layer Fusion Module), which leverages wavelet decomposition to align and fuse complementary RGB and thermal features across pyramid levels; **(2) DASR** (Dynamic Alignment and Scale Refinement), which recalibrates spatial correspondences and integrates multi-scale contextual cues for robust tiny object localization; and **(3) a GeoShape-based label assignment strategy** that better fits the irregular geometry of tiny aerial targets, improving recall under severe scale imbalance.
+
+![Visible and thermal inputs with magnified misalignment examples and detection comparisons](resources/coxnet/tiny-object-challenges.webp)
+
+*Paper Fig. 1. Cross-modal misalignment and its effect on tiny-object detection.*
+
+![COXNet architecture with separate visible and thermal backbones and details of CLFM and DASR](resources/coxnet/architecture.png)
+
+*Paper Fig. 3. COXNet architecture, including the CLFM and DASR modules.*
 
 ---
 
@@ -19,6 +28,10 @@ COXNet is an RGBT tiny object detection framework that jointly addresses cross-m
 ### RGBTDronePerson
 
 [[Dataset Link](https://nnnnerd.github.io/RGBTDronePerson/)]
+
+![Bubble chart comparing detection accuracy, inference speed, and FLOPs on RGBTDronePerson](resources/coxnet/performance-efficiency.png)
+
+*Paper Fig. 2. Accuracy and inference speed on RGBTDronePerson. Bubble size indicates FLOPs.*
 
 | Method | mAP25 | mAP50 (all) | mAP50 (tiny) | mAP50 (tiny1) | mAP50 (tiny2) | mAP50 (tiny3) | mAP50 (small) | FLOPs (G) | FPS |
 |--------|-------|-------------|--------------|---------------|---------------|---------------|---------------|-----------|-----|
@@ -39,6 +52,10 @@ COXNet is an RGBT tiny object detection framework that jointly addresses cross-m
 
 † indicates methods adapted for the RGBT baseline detector. * denotes models utilizing detection heads with P2-P6 feature maps.
 
+![Qualitative detection comparison of GFL, QFDet, and COXNet on RGBTDronePerson](resources/coxnet/rgbtdroneperson-detections.webp)
+
+*Paper Fig. 5. RGBTDronePerson detection examples under low light, occlusion, and background clutter.*
+
 ### VTUAV-det
 
 [[Dataset Link](https://nnnnerd.github.io/RGBTDronePerson/)]
@@ -56,6 +73,10 @@ COXNet is an RGBT tiny object detection framework that jointly addresses cross-m
 | **COXNet (Ours)** | **31.5** | **71.8** | **23.1** | **15.3** | **30.6** | **56.0** | **21.2** |
 | **COXNet* (Ours)** | **33.5** | **76.1** | **25.1** | **18.6** | **32.6** | **56.8** | **15.0** |
 
+![Qualitative detection comparison on VTUAV-det in cluttered and occluded scenes](resources/coxnet/vtuav-det-detections.webp)
+
+*Paper Fig. 6. VTUAV-det detection examples in cluttered scenes with occlusion.*
+
 ### NII-CU
 
 [[Dataset Link](https://www.okutama-segmentation.org/)]
@@ -69,6 +90,10 @@ COXNet is an RGBT tiny object detection framework that jointly addresses cross-m
 | QFDet* | 63.7 | 97.6 | 76.4 | 10.3 |
 | **COXNet (Ours)** | **61.4** | **98.2** | **70.5** | **17.9** |
 | **COXNet* (Ours)** | **65.4** | **97.9** | **79.6** | **13.1** |
+
+![Qualitative detection comparison on NII-CU under low light and occlusion](resources/coxnet/nii-cu-detections.webp)
+
+*Paper Fig. 7. NII-CU detection examples under low light and occlusion.*
 
 ---
 
@@ -189,12 +214,16 @@ python tools/test.py \
 If you find this work useful, please cite:
 
 ```bibtex
-@article{peng2025coxnet,
-  title={COXNet: Cross-layer fusion with adaptive alignment and scale integration for RGBT tiny object detection},
-  author={Peng, Peiran and Xu, Tingfa and Zhu, Mengqi Zhu and Fang, Yuqiang and Li, Jianan},
+@ARTICLE{11108306,
+  author={Peng, Peiran and Xu, Tingfa and Song, Liqiang and Zhu, Mengqi and Fang, Yuqiang and Li, Jianan},
   journal={IEEE Transactions on Circuits and Systems for Video Technology},
-  year={2025},
-  publisher={IEEE}
+  title={COXNet: Cross-Layer Fusion With Adaptive Alignment and Scale Integration for RGBT Tiny Object Detection},
+  year={2026},
+  volume={36},
+  number={1},
+  pages={596-608},
+  keywords={Object detection;Cross layer design;Feature extraction;Accuracy;Semantics;Location awareness;Discrete wavelet transforms;Fuses;Videos;Transformers;RGBT imagery;tiny object detection;multimodal fusion;spatial misalignment correction},
+  doi={10.1109/TCSVT.2025.3595147}
 }
 ```
 
