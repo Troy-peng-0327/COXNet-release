@@ -2,6 +2,8 @@
 
 **IEEE Transactions on Circuits and Systems for Video Technology**, Vol. 36, No. 1, pp. 596–608, January 2026
 
+[![Project Page](https://img.shields.io/badge/Project-Page-00674F)](https://troy-peng-0327.github.io/COXNet-release/)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/Troy-peng-0327/COXNet-release)
 [![paper](https://img.shields.io/badge/IEEE%20TCSVT-2026-blue)](https://doi.org/10.1109/TCSVT.2025.3595147)
 [![arXiv](https://img.shields.io/badge/arXiv-2508.09533-b31b1b)](https://arxiv.org/pdf/2508.09533)
 
